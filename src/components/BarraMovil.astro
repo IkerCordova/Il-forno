@@ -1,0 +1,9 @@
+---
+interface Props { raiz?: string }
+const { raiz = '' } = Astro.props;
+---
+<nav class="barra-movil" aria-label="Accesos rápidos">
+  <a class="boton linea" href={`${raiz}#menu`}>Menú</a>
+  <button class="boton" type="button" data-abre="pedir" aria-haspopup="dialog">Pedir<span class="cuenta" data-cuenta hidden></span></button>
+</nav>
+<div class="brindis" data-brindis role="status"><span data-brindis-texto></span><button type="button" data-abre="pedir">Ver pedido</button></div>

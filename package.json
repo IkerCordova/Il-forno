@@ -1,0 +1,31 @@
+{
+  "name": "il-forno-pizzeria",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "build:demo": "SITIO=https://ikercordova.github.io BASE=/Il-forno/ astro build --outDir dist-demo",
+    "preview": "astro preview",
+    "check": "astro check",
+    "iconos": "node herramientas/iconos.mjs",
+    "vista-previa": "node herramientas/vista-previa.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/montserrat": "^6.0.2",
+    "@fontsource/young-serif": "^6.0.2",
+    "astro": "^7.5.7",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.32",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/three": "^0.188.0",
+    "axe-core": "^4.14.1",
+    "rolldown": "^1.5.1",
+    "sharp": "^0.35.6",
+    "typescript": "^6.0.3"
+  }
+}

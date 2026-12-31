@@ -1,0 +1,13 @@
+---
+const frases = ['Proceso artesanal hasta tu paladar', 'Hechas 100% a mano en horno de piedra', '12 años de experiencia nos respaldan'];
+---
+<div class="cinta" data-cinta>
+  <p data-cinta-fila>{frases.map((f) => <Fragment><span>{f}</span><i aria-hidden="true"></i></Fragment>)}</p>
+</div>
+<style>
+  .cinta { position: relative; z-index: 2; background: var(--rojo); color: #fff; overflow: clip; padding-block: clamp(1.5rem, 3.6vw, 3.2rem); }
+  p { display: flex; align-items: center; gap: clamp(1.4rem, 3.4vw, 3.4rem); width: max-content; padding-left: var(--margen); font-family: var(--titulo); font-size: clamp(2.3rem, 7.4vw, 7rem); line-height: 1.05; letter-spacing: -0.02em; white-space: nowrap; will-change: transform; }
+  i { flex: none; width: clamp(2.4rem, 6vw, 6rem); height: clamp(0.5rem, 1.1vw, 1rem); background: #fff; }
+  @media (prefers-reduced-motion: reduce) { p { width: auto; flex-direction: column; align-items: flex-start; white-space: normal; padding-right: var(--margen); font-size: clamp(2rem, 5vw, 3.4rem); } i { display: none; } }
+  :global(html:not(.js)) p { width: auto; flex-direction: column; align-items: flex-start; white-space: normal; padding-right: var(--margen); } :global(html:not(.js)) i { display: none; }
+</style>

@@ -1,0 +1,57 @@
+---
+import Foto from './Foto.astro';
+import Precios from './Precios.astro';
+import datos from '../data/fotos.json';
+import { etiquetas, fotoDe, textoBusqueda, type Categoria, type Platillo } from '../lib/menu';
+interface Props { platillo: Platillo; categoria: Categoria; lugar: 'grande' | 'media' | 'chica' | 'sola'; doble?: boolean }
+const { platillo: p, categoria: c, lugar, doble = false } = Astro.props;
+const id = fotoDe(p.id)!;
+const f = (datos.fotos as Record<string, { tipo: string; gira?: boolean }>)[id];
+const sizes = `(max-width: 760px) ${doble ? 92 : 45}vw, ${{ sola: 55, grande: 50, media: 36, chica: 29 }[lugar]}vw`;
+---
+<li class:list={['tarjeta', lugar, f.tipo, doble ? 'doble' : 'mitad']} data-platillo={p.id} data-tags={etiquetas(p, c.id).join(' ')} data-texto={textoBusqueda(p, c)}>
+  <div class:list={['imagen', { gira: f.gira }]} data-imagen>
+    <Foto id={id} sizes={sizes} />
+  </div>
+  <div class="pie">
+    <h4><button type="button" data-ficha={p.id} aria-haspopup="dialog">{p.name}</button></h4>
+    {(p.description || p.ingredients?.length) && <p>{p.description ?? p.ingredients!.join(', ')}</p>}
+    <Precios platillo={p} />
+  </div>
+</li>
+<style>
+  .tarjeta { position: relative; display: flex; flex-direction: column; min-width: 0; }
+  .imagen { position: relative; height: var(--alto, 20rem); display: grid; place-items: center; }
+  .foto .imagen { overflow: clip; border-radius: 3px; background: var(--trigo-hondo); }
+  .foto .imagen :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--ease-out); }
+  .foto .imagen :global(picture) { position: absolute; inset: 0; }
+  .pizza .imagen { padding: 0.4rem; }
+  .pizza .imagen :global(picture) { display: grid; place-items: center; width: 100%; height: 100%; min-height: 0; transition: transform 0.7s var(--ease-out); }
+  .pizza .imagen :global(img) { max-width: 100%; max-height: calc(var(--alto, 20rem) - 0.8rem); width: auto; height: auto; object-fit: contain; rotate: var(--giro, 0deg); }
+  .pizza .imagen:not(.gira) :global(picture) { place-items: end center; padding-bottom: 6%; }
+  .pizza .imagen::before { content: ""; position: absolute; left: 50%; bottom: 0; width: min(82%, calc(var(--alto, 20rem) * 0.95)); height: 34%; translate: -50% 12%; background: radial-gradient(closest-side, rgb(48 30 6 / 0.5), rgb(48 30 6 / 0.18) 62%, transparent); }
+  .pie { padding-top: 1rem; display: flex; flex-direction: column; gap: 0.35rem; }
+  h4 { font-size: clamp(1.45rem, 2.1vw, 1.9rem); line-height: 1.08; }
+  .grande h4, .sola h4 { font-size: clamp(1.7rem, 2.9vw, 2.6rem); }
+  h4 button { padding-block: 0.15rem; font-family: inherit; text-align: left; letter-spacing: inherit; line-height: inherit; }
+  h4 button::after { content: ""; position: absolute; inset: 0; }
+  h4 button:focus-visible { outline: none; } .tarjeta:has(button:focus-visible) { outline: 3px solid var(--rojo-hondo); outline-offset: 8px; border-radius: 3px; }
+  .pie p { font-size: 0.97rem; line-height: 1.42; color: var(--tinta-suave); max-width: 34ch; }
+  @media (hover: hover) {
+    .tarjeta:hover.foto :global(img) { transform: scale(1.045); }
+    .tarjeta:hover .gira :global(picture) { transform: rotate(16deg); }
+    .tarjeta:hover .imagen:not(.gira) :global(picture) { transform: translateY(-6px); }
+    .tarjeta.foto:hover .imagen:not(.gira) :global(picture) { transform: none; }
+    .tarjeta:hover h4 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; text-decoration-color: var(--rojo); }
+  }
+  @media (max-width: 760px) {
+    .doble h4 { font-size: 1.8rem; }
+    .mitad .pie { padding-top: 0.75rem; } .mitad h4 { font-size: 1.28rem; } .mitad .pie p { font-size: 0.9rem; }
+    .mitad :global(.precios) { flex-direction: column; } .mitad :global(.precios div) { justify-content: space-between; gap: 0.3rem; }
+  }
+  @media (max-width: 370px) { .mitad :global(.precios dt) { font-size: 0.78rem; } .mitad :global(.precios dd) { font-size: 0.98rem; } }
+  @media (min-width: 761px) {
+    .sola { flex-direction: row; align-items: center; gap: clamp(2rem, 5vw, 5rem); } .sola .imagen { flex: 1.5; } .sola .pie { flex: 1; } .sola .pie p { font-size: 1.1rem; }
+    .sola h4 { font-size: clamp(2.4rem, 4.4vw, 4rem); }
+  }
+</style>

@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import Navegacion from '../components/Navegacion.astro';
+import Portada from '../components/Portada.astro';
+import Menu from '../components/Menu.astro';
+import Cinta from '../components/Cinta.astro';
+import Conoce from '../components/Conoce.astro';
+import Galeria from '../components/Galeria.astro';
+import Ubicacion from '../components/Ubicacion.astro';
+import Pie from '../components/Pie.astro';
+import BarraMovil from '../components/BarraMovil.astro';
+import Pedir from '../components/Pedir.astro';
+import Ficha from '../components/Ficha.astro';
+import { esquema } from '../lib/esquema';
+const base = import.meta.env.BASE_URL;
+---
+<Base titulo="Il Forno Pizzería en Tepic | Pizza en horno de piedra" descripcion="Pizzas hechas 100% a mano en horno de piedra, pastas y paninis en Ciudad del Valle, Tepic. Consulta el menú con precios y pide por WhatsApp o teléfono." esquema={esquema(String(new URL(base, Astro.site)))}>
+  <script is:inline slot="cabeza" define:vars={{ base }}>
+    (function (d, w) {
+      var h = d.documentElement; h.classList.add('js');
+      try {
+        var c = navigator.connection;
+        if (!w.matchMedia('(prefers-reduced-motion: reduce)').matches && !w.location.hash && !(c && c.saveData) && !sessionStorage.getItem('ilforno-intro')) {
+          h.classList.add('con-intro');
+          // Con buena red, las texturas de la escena se piden junto con el código
+          var lenta = c && (/2g|3g/.test(c.effectiveType || '') || c.downlink < 2.5);
+          if (!lenta && (navigator.deviceMemory || 8) > 2) [w.innerWidth <= 760 ? 'pizza-m.webp' : 'pizza.webp', 'pizza-normal.webp', 'pizza-rugosidad.webp', 'piedra.webp', 'piedra-normal.webp'].forEach(function (f) { var l = d.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.crossOrigin = 'anonymous'; l.href = base + '3d/' + f; h.firstElementChild.appendChild(l); });
+          w.setTimeout(function () { if (!w.introLista) h.classList.remove('con-intro'); }, 3000);
+        }
+      } catch (e) {}
+    })(document, window);
+  </script>
+  <a class="salto" href="#menu">Ir al menú</a>
+  <Navegacion />
+  <main>
+    <Portada />
+    <Menu />
+    <Cinta />
+    <Conoce />
+    <Galeria />
+    <Ubicacion />
+  </main>
+  <Pie />
+  <BarraMovil />
+  <Ficha />
+  <Pedir />
+  <script>import '../scripts/sitio';</script>
+</Base>

@@ -1,0 +1,20 @@
+{
+  "nombre": "Il Forno Pizzería",
+  "lema": "El auténtico sabor de Italia",
+  "anios": 12,
+  "direccion": { "calle": "Av. de la Cultura 48-B", "colonia": "Ciudad del Valle", "cp": "63157", "ciudad": "Tepic", "estado": "Nayarit" },
+  "mapa": { "lat": 21.4865952, "lng": -104.886292 },
+  "zonaHoraria": "America/Mazatlan",
+  "horario": { "abre": 13, "cierra": 23, "texto": "Lunes a domingo, de 1:00 pm a 11:00 pm" },
+  "telefono": { "marcar": "+523112100450", "texto": "311 210 0450" },
+  "whatsapp": { "numero": "523118478757", "texto": "311 847 8757" },
+  "correo": "ilfornopizzeriatepic@hotmail.com",
+  "enlaces": {
+    "instagram": "https://www.instagram.com/ilfornopizzeriatepic/",
+    "facebook": "https://www.facebook.com/ilFornopizzeriaTepic/",
+    "uberEats": "https://www.ubereats.com/mx/store/il-forno-pizzeria-tepic/tmgStLOiRi-ujDgdKdDfmQ",
+    "didi": "https://web.didiglobal.com/mx/food/tepic-nay/il-forno-pizzeria/5764607525627101499/",
+    "comoLlegar": "https://www.google.com/maps/dir/?api=1&destination=21.4865952%2C-104.886292",
+    "waze": "https://waze.com/ul?ll=21.4865952,-104.886292&navigate=yes"
+  }
+}

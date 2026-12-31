@@ -1,0 +1,71 @@
+---
+import Foto from './Foto.astro';
+import Icono from './Icono.astro';
+import datos from '../data/fotos.json';
+import { buscarPlatillo, categorias, desde, pesos } from '../lib/menu';
+const precio = (id: string) => pesos(desde(buscarPlatillo(id)!.platillo));
+const minimo = (id: string) => pesos(Math.min(...categorias.find((c) => c.id === id)!.items.map(desde)));
+/** Lugares medidos sobre la foto. Solo se nombra el platillo cuando la foto lo confirma. */
+const puntos = [
+  { x: 26.5, y: 23, t: 'Mexicana', p: precio('mexicana'), ficha: 'mexicana' },
+  { x: 69, y: 23, t: 'Vegetariana', p: precio('vegetariana'), ficha: 'vegetariana' },
+  { x: 30, y: 65, t: 'Calzone', p: precio('calzone'), ficha: 'calzone' },
+  { x: 66.5, y: 82, t: 'Paninis', p: minimo('paninis'), cat: 'paninis' },
+  { x: 90, y: 84, t: 'Ensaladas', p: minimo('ensaladas'), cat: 'ensaladas' },
+];
+const alt = (id: string) => (datos.fotos as Record<string, { alt: string }>)[id].alt;
+const orden = ['mesa', ...datos.galeria];
+---
+<section id="galeria" class="galeria" aria-labelledby="titulo-galeria">
+  <div class="contenido cabeza"><h2 id="titulo-galeria">La mesa está puesta</h2><p class="de-ancho">Toca una etiqueta para ver el platillo.</p><p class="de-mano">Desliza la foto y toca una etiqueta para ver el platillo.</p></div>
+  <div class="mesa" data-mesa tabindex="0" role="group" aria-label="Foto de la mesa de Il Forno, se puede recorrer hacia los lados">
+    <div class="lienzo">
+      <Foto id="mesa" sizes="(max-width: 860px) 190vw, 100vw" anchos={[800, 1300, 1900, 2480]} />
+      {puntos.map((p) => p.ficha
+        ? <button type="button" class="punto" style={`left:${p.x}%;top:${p.y}%`} data-ficha={p.ficha} aria-haspopup="dialog">{p.t} <b>desde {p.p}</b></button>
+        : <a class="punto" style={`left:${p.x}%;top:${p.y}%`} href={`#menu-${p.cat}`} data-sigue={p.cat}>{p.t} <b>desde {p.p}</b></a>)}
+    </div>
+  </div>
+  <ul class="contenido mosaico" data-mosaico>
+    {datos.galeria.map((id, i) => <li class={`m${i + 1}`}><button type="button" data-luz={i + 1} aria-haspopup="dialog" aria-label={`Ampliar foto: ${alt(id)}`}><Foto id={id} sizes="(max-width: 860px) 60vw, 45vw" anchos={[420, 760, 1200, 1900]} /></button></li>)}
+  </ul>
+</section>
+<dialog id="luz" class="luz" aria-label="Foto ampliada">
+  <div class="marco" data-luz-marco></div>
+  <div class="mandos">
+    <button type="button" data-luz-ir="-1"><Icono nombre="izquierda" /><span class="oculto">Foto anterior</span></button>
+    <p data-luz-pie aria-live="polite"></p>
+    <button type="button" data-luz-ir="1"><Icono nombre="derecha" /><span class="oculto">Foto siguiente</span></button>
+  </div>
+  <button class="cerrar" type="button" data-cierra><Icono nombre="cerrar" /><span class="oculto">Cerrar foto</span></button>
+</dialog>
+<script is:inline type="application/json" id="fotos-galeria" set:html={JSON.stringify(orden.map(alt))} />
+<style>
+  .galeria { position: relative; z-index: 2; background: var(--noche); padding-block: clamp(1rem, 3vw, 3rem) clamp(4.5rem, 9vw, 8rem); }
+  .cabeza { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.6rem 2rem; margin-bottom: clamp(1.6rem, 3vw, 2.6rem); }
+  h2 { font-size: clamp(2.6rem, 7vw, 6.4rem); color: #fff; } .cabeza p { color: var(--sobre-noche-suave); font-weight: 500; }
+  .de-mano { display: none; } @media (max-width: 860px) { .de-mano { display: block; } .de-ancho { display: none; } }
+  .mesa { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; } .mesa::-webkit-scrollbar { display: none; }
+  .mesa:focus-visible { outline-offset: -3px; }
+  .lienzo { position: relative; width: 100%; aspect-ratio: 2480 / 1860; } .lienzo :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .punto { position: absolute; translate: -50% -50%; display: inline-flex; align-items: baseline; gap: 0.6rem; min-height: 2.75rem; padding: 0.68rem 0.95rem; background: var(--trigo-claro); color: var(--tinta); font-weight: 700; font-size: 1rem; line-height: 1.3; text-decoration: none; border-radius: 3px; box-shadow: 0 6px 20px rgb(13 7 2 / 0.45); white-space: nowrap; transition: background-color 0.2s, color 0.2s, transform 0.2s var(--ease-out); }
+  .punto b { font-weight: 500; font-size: 0.92rem; } .punto:active { transform: scale(0.97); }
+  @media (hover: hover) { .punto:hover { background: var(--rojo); color: #fff; } }
+  .mosaico { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: clamp(3rem, 6vw, 5.6rem); gap: clamp(0.6rem, 1.1vw, 1.1rem); margin-top: clamp(0.6rem, 1.1vw, 1.1rem); }
+  .mosaico li { overflow: clip; border-radius: 3px; } .mosaico button { width: 100%; height: 100%; cursor: zoom-in; overflow: clip; } .mosaico button:focus-visible { outline-offset: -4px; }
+  .mosaico :global(picture) { display: block; height: 100%; } .mosaico :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease-out); }
+  @media (hover: hover) { .mosaico button:hover :global(img) { transform: scale(1.05); } }
+  .m1 { grid-area: 1 / 1 / 6 / 8; } .m2 { grid-area: 1 / 8 / 4 / 13; } .m3 { grid-area: 4 / 8 / 8 / 13; } .m4 { grid-area: 6 / 1 / 10 / 5; } .m5 { grid-area: 6 / 5 / 8 / 8; }
+  .m6 { grid-area: 8 / 5 / 12 / 13; } .m7 { grid-area: 10 / 1 / 15 / 5; } .m8 { grid-area: 12 / 5 / 15 / 9; } .m9 { grid-area: 12 / 9 / 15 / 13; }
+  @media (max-width: 860px) {
+    .lienzo { width: 176vw; } .mosaico { grid-template-columns: repeat(6, 1fr); grid-auto-rows: 14vw; }
+    .m1 { grid-area: 1 / 1 / 5 / 7; } .m2 { grid-area: 5 / 1 / 8 / 4; } .m3 { grid-area: 5 / 4 / 9 / 7; } .m4 { grid-area: 8 / 1 / 11 / 4; } .m5 { grid-area: 9 / 4 / 11 / 7; } .m6 { grid-area: 11 / 1 / 14 / 7; } .m7 { grid-area: 14 / 1 / 18 / 4; } .m8 { grid-area: 14 / 4 / 16 / 7; } .m9 { grid-area: 16 / 4 / 18 / 7; }
+  }
+  .luz { position: fixed; inset: 0; width: 100%; height: 100%; background: var(--noche); color: var(--sobre-noche); overflow: hidden; }
+  .luz[open] { display: grid; grid-template-rows: 1fr auto; animation: luz 0.25s ease; } @keyframes luz { from { opacity: 0; } }
+  .marco { min-height: 0; overflow: hidden; display: grid; place-items: center; padding: 4rem 1rem 0.5rem; }
+  .marco :global(picture) { display: contents; } .marco :global(img) { max-width: 100%; max-height: 100%; min-height: 0; width: auto; height: auto; object-fit: contain; cursor: zoom-in; transition: transform 0.35s var(--ease-out); touch-action: manipulation; }
+  .marco:global([data-cerca]) :global(img) { cursor: zoom-out; }
+  .mandos { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem; padding: 0.6rem var(--margen) calc(1.2rem + env(safe-area-inset-bottom)); text-align: center; position: relative; background: var(--noche); } .mandos p { max-width: 46rem; margin-inline: auto; }
+  .mandos button, .luz .cerrar { width: 3.1rem; height: 3.1rem; display: grid; place-items: center; } .luz .cerrar { position: absolute; top: 0.5rem; right: 0.8rem; background: rgb(22 13 4 / 0.8); border-radius: 3px; } .luz :global(svg) { width: 1.6rem; height: 1.6rem; }
+</style>

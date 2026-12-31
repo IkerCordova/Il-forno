@@ -1,0 +1,54 @@
+---
+import Icono from './Icono.astro';
+import { negocio, saludo, whatsapp } from '../lib/negocio';
+---
+<dialog id="pedir" class="pedir-hoja" aria-labelledby="pedir-titulo">
+  <button class="cerrar" type="button" data-cierra><Icono nombre="cerrar" /><span class="oculto">Cerrar</span></button>
+  <div class="hoja">
+    <h2 id="pedir-titulo">Pide directo a Il Forno</h2>
+    <p class="estado" data-estado>{negocio.horario.texto}</p>
+    <div class="pedido" data-pedido hidden>
+      <h3>Tu pedido</h3>
+      <ul data-renglones></ul>
+      <p class="suma"><span>Suma según el menú</span> <b data-suma></b></p>
+    </div>
+    <a class="boton wa" data-enviar href={whatsapp(saludo)} target="_blank" rel="noopener"><Icono nombre="whatsapp" /><span data-enviar-texto>Pedir por WhatsApp</span></a>
+    <p class="aviso" data-aviso>Se abre WhatsApp con tu mensaje listo. El restaurante confirma disponibilidad, total y entrega.</p>
+    <ul class="canales">
+      <li><a href={`tel:${negocio.telefono.marcar}`}><b>Llamar</b><span>{negocio.telefono.texto}</span></a></li>
+      <li><a href={negocio.enlaces.uberEats} target="_blank" rel="noopener"><b>Uber Eats</b><span>Entrega con la app</span></a></li>
+      <li><a href={negocio.enlaces.didi} target="_blank" rel="noopener"><b>DiDi Food</b><span>Entrega con la app</span></a></li>
+    </ul>
+    <p class="aviso">Los precios en las apps pueden ser distintos a los de este menú.</p>
+  </div>
+</dialog>
+<style is:global>
+  .pedir-hoja { --foco: var(--rojo-hondo); position: fixed; inset: 0 0 0 auto; margin: 0; width: min(30rem, 100vw); height: 100dvh; background: var(--trigo-claro); color: var(--tinta); overflow-y: auto; }
+  .pedir-hoja[open] { animation: entra-lado 0.4s var(--ease-drawer); } @keyframes entra-lado { from { transform: translateX(100%); } }
+  .pedir-hoja .hoja { padding: clamp(1.5rem, 4vw, 2.6rem) clamp(1.2rem, 4vw, 2.4rem) calc(2rem + env(safe-area-inset-bottom)); }
+  .pedir-hoja .cerrar { position: absolute; top: 0.9rem; right: 0.9rem; width: 2.9rem; height: 2.9rem; display: grid; place-items: center; } .pedir-hoja .cerrar svg { width: 1.45rem; height: 1.45rem; }
+  .pedir-hoja h2 { font-size: clamp(2.1rem, 6vw, 2.8rem); padding-right: 3rem; } .pedir-hoja h3 { font-family: var(--texto); font-weight: 700; font-size: 1.05rem; letter-spacing: 0; }
+  .pedir-hoja .estado { margin-top: 0.7rem; font-weight: 600; color: var(--tinta-suave); }
+  .pedir-hoja .pedido { margin-top: 1.7rem; }
+  .pedir-hoja .renglon { display: grid; grid-template-columns: 1fr auto; gap: 0.3rem 1rem; padding: 0.95rem 0; border-bottom: 1px solid rgb(48 30 6 / 0.2); align-items: center; }
+  .pedir-hoja .renglon strong { font-family: var(--titulo); font-weight: 400; font-size: 1.25rem; line-height: 1.15; } .pedir-hoja .renglon small { display: block; color: var(--tinta-suave); font-size: 0.92rem; line-height: 1.4; }
+  .pedir-hoja .renglon > b { font-variant-numeric: tabular-nums; align-self: start; }
+  .pedir-hoja .cambia { display: flex; align-items: center; gap: 0.2rem; } .pedir-hoja .cambia button { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; box-shadow: inset 0 0 0 1.5px rgb(48 30 6 / 0.32); border-radius: 3px; } .pedir-hoja .cambia svg { width: 1.05rem; height: 1.05rem; } .pedir-hoja .cambia output { min-width: 2.2rem; text-align: center; font-weight: 700; }
+  .pedir-hoja .suma { display: flex; justify-content: space-between; padding-block: 1rem; font-weight: 600; } .pedir-hoja .suma b { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+  .pedir-hoja .wa { width: 100%; margin-top: 1.4rem; min-height: 3.6rem; } .pedir-hoja .pedido:not([hidden]) + .wa { margin-top: 0.2rem; }
+  .pedir-hoja .aviso { margin-top: 0.75rem; font-size: 0.92rem; color: var(--tinta-suave); line-height: 1.45; }
+  .pedir-hoja .canales { margin-top: 1.5rem; border-top: 2px solid var(--tinta); }
+  .pedir-hoja .canales a { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 1.05rem 0; border-bottom: 1px solid rgb(48 30 6 / 0.2); text-decoration: none; transition: color 0.2s; } .pedir-hoja .canales b { font-size: 1.1rem; } .pedir-hoja .canales span { color: var(--tinta-suave); }
+  @media (hover: hover) { .pedir-hoja .canales a:hover { color: var(--rojo-hondo); } }
+  @media (max-width: 760px) { .pedir-hoja { inset: auto 0 0; width: 100%; height: auto; max-height: calc(100dvh - 2.2rem); border-radius: 10px 10px 0 0; } .pedir-hoja[open] { animation-name: sube; } }
+
+  .barra-movil { display: none; }
+  @media (max-width: 860px) {
+    .barra-movil { position: fixed; z-index: 25; inset: auto 0 0; display: grid; grid-template-columns: 1fr 1.35fr; gap: 0.6rem; padding: 0.5rem var(--margen) calc(0.5rem + env(safe-area-inset-bottom)); background: var(--noche); }
+    .barra-movil .boton { min-height: 2.9rem; padding: 0.4rem 1rem; } .barra-movil .linea { color: var(--sobre-noche); }
+    .barra-movil .cuenta { background: #fff; color: var(--rojo-hondo); min-width: 1.45rem; border-radius: 1rem; padding: 0.1rem 0.4rem; font-size: 0.85rem; }
+  }
+  .brindis { position: fixed; z-index: 60; left: 50%; bottom: calc(var(--barra-movil) + 1.2rem); translate: -50% 0; background: var(--tinta); color: var(--trigo-claro); padding: 0.35rem 0.5rem 0.35rem 1.1rem; border-radius: 3px; display: flex; align-items: center; gap: 1rem; font-weight: 600; width: max-content; max-width: calc(100vw - 2 * var(--margen)); line-height: 1.25; transition: opacity 0.2s ease, transform 0.3s var(--ease-out); box-shadow: 0 10px 30px rgb(13 7 2 / 0.35); }
+  .brindis:not([data-ver]) { opacity: 0; transform: translateY(12px); pointer-events: none; visibility: hidden; }
+  .brindis button { flex: none; min-height: 2.75rem; padding: 0 0.8rem; text-decoration: underline; text-underline-offset: 0.2em; }
+</style>

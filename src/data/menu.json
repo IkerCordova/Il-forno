@@ -1,0 +1,1811 @@
+{
+ "currency": "MXN",
+ "source": "https://www.ilfornopizzeriatepic.com/menú",
+ "sourceUpdated": "2026-11-20",
+ "extras": {
+  "pizza": [
+   {
+    "label": "Jamón, salchicha, pepperoni, piña, etc.",
+    "amount": 30
+   },
+   {
+    "label": "Queso mozzarella o champiñón",
+    "amount": 45
+   },
+   {
+    "label": "Pollo, jamón serrano o arrachera",
+    "amount": 55
+   },
+   {
+    "label": "Camarón",
+    "amount": 60
+   },
+   {
+    "label": "Salmón",
+    "amount": 65
+   }
+  ]
+ },
+ "categories": [
+  {
+   "id": "pizzas",
+   "name": "Pizzas",
+   "note": "Todas llevan base de tomate y mezcla de quesos.",
+   "extras": "pizza",
+   "items": [
+    {
+     "id": "clasica",
+     "name": "Clásica",
+     "ingredients": [
+      "Jamón de pierna, pepperoni o salchicha"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 125
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 160
+      }
+     ],
+     "choices": {
+      "label": "Elige una",
+      "options": [
+       "Jamón de pierna",
+       "Pepperoni",
+       "Salchicha"
+      ]
+     }
+    },
+    {
+     "id": "margherita",
+     "name": "Margherita",
+     "ingredients": [
+      "Jitomate",
+      "Albahaca fresca"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 135
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 170
+      }
+     ]
+    },
+    {
+     "id": "esotica",
+     "name": "Esótica",
+     "ingredients": [
+      "Jamón de pierna",
+      "Piña"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 135
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 170
+      }
+     ]
+    },
+    {
+     "id": "diavola",
+     "name": "Diávola",
+     "ingredients": [
+      "Pepperoni",
+      "Cebolla morada",
+      "Chile de árbol"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 135
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 170
+      }
+     ]
+    },
+    {
+     "id": "pancetta-e-cile",
+     "name": "Pancetta e Cile",
+     "ingredients": [
+      "Tocino",
+      "Pimiento morrón"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 135
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 170
+      }
+     ]
+    },
+    {
+     "id": "funghi",
+     "name": "Funghi",
+     "ingredients": [
+      "Champiñón natural"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 145
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 185
+      }
+     ]
+    },
+    {
+     "id": "prosciutto-e-funghi",
+     "name": "Prosciutto e Funghi",
+     "ingredients": [
+      "Jamón de pierna",
+      "Champiñón natural"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 150
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 190
+      }
+     ]
+    },
+    {
+     "id": "dolce-pannocchia",
+     "name": "Dolce Pannocchia",
+     "ingredients": [
+      "Elote",
+      "Champiñón natural"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 150
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 190
+      }
+     ]
+    },
+    {
+     "id": "crudo",
+     "name": "Crudo",
+     "ingredients": [
+      "Jamón serrano"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 160
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 225
+      }
+     ]
+    },
+    {
+     "id": "delizia",
+     "name": "Delizia",
+     "ingredients": [
+      "Champiñón natural",
+      "Pepperoni",
+      "Piña"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 165
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 230
+      }
+     ]
+    },
+    {
+     "id": "siciliana",
+     "name": "Siciliana",
+     "ingredients": [
+      "Anchoa",
+      "Alcaparra",
+      "Aceituna negra",
+      "Orégano"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 165
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 235
+      }
+     ]
+    },
+    {
+     "id": "mexicana",
+     "name": "Mexicana",
+     "ingredients": [
+      "Chorizo",
+      "Tocino",
+      "Cebolla morada",
+      "Chile jalapeño"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 165
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 235
+      }
+     ]
+    },
+    {
+     "id": "margherita-deli",
+     "name": "Margherita Deli",
+     "ingredients": [
+      "Mozzarella natural",
+      "Albahaca fresca"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 175
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 235
+      }
+     ]
+    },
+    {
+     "id": "4-formaggi",
+     "name": "4 Formaggi",
+     "ingredients": [
+      "Mozzarella",
+      "Queso azul",
+      "Parmesano",
+      "Manchego"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 165
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 235
+      }
+     ]
+    },
+    {
+     "id": "mediterranea",
+     "name": "Mediterránea",
+     "ingredients": [
+      "Atún",
+      "Jitomate cherry",
+      "Alcaparras",
+      "Aceituna negra"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 165
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 235
+      }
+     ]
+    },
+    {
+     "id": "gustosa",
+     "name": "Gustosa",
+     "ingredients": [
+      "Pimiento morrón verde",
+      "Cebolla morada",
+      "Champiñón natural",
+      "Salchicha de pavo"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 175
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 250
+      }
+     ]
+    },
+    {
+     "id": "rustica",
+     "name": "Rústica",
+     "ingredients": [
+      "Tocino",
+      "Champiñón",
+      "Berenjena"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 175
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 250
+      }
+     ]
+    },
+    {
+     "id": "4-stagioni",
+     "name": "4 Stagioni",
+     "ingredients": [
+      "Jamón de pierna",
+      "Champiñón natural",
+      "Pimiento morrón",
+      "Alcachofa"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 175
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 250
+      }
+     ]
+    },
+    {
+     "id": "fattoria",
+     "name": "Fattoria",
+     "ingredients": [
+      "Pollo",
+      "Cebolla morada",
+      "Pimiento morrón"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 175
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 250
+      }
+     ]
+    },
+    {
+     "id": "gamberetto",
+     "name": "Gamberetto",
+     "ingredients": [
+      "Camarón marinado",
+      "Perejil fresco"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 180
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 260
+      }
+     ]
+    },
+    {
+     "id": "vegetariana",
+     "name": "Vegetariana",
+     "ingredients": [
+      "Pimiento morrón",
+      "Berenjena",
+      "Calabaza italiana",
+      "Champiñón natural",
+      "Cebolla morada"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 175
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 250
+      }
+     ]
+    },
+    {
+     "id": "montanara",
+     "name": "Montanara",
+     "ingredients": [
+      "Setas",
+      "Portobello",
+      "Champiñón natural",
+      "Tocino"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 180
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 260
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "especialidades",
+   "name": "Especialidades en pizzas",
+   "short": "Especialidades",
+   "note": "Base de tomate y mezcla de quesos.",
+   "extras": "pizza",
+   "items": [
+    {
+     "id": "tropicale",
+     "name": "Tropicale",
+     "ingredients": [
+      "Chilorio de cerdo",
+      "Cebolla morada",
+      "Piña"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 165
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 230
+      }
+     ]
+    },
+    {
+     "id": "lucia",
+     "name": "Lucía",
+     "ingredients": [
+      "Piña",
+      "Tocino",
+      "Cebolla morada",
+      "Chile jalapeño"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 160
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 225
+      }
+     ]
+    },
+    {
+     "id": "salchicha-italiana",
+     "name": "Salchicha Italiana",
+     "ingredients": [
+      "Salchicha italiana",
+      "Cebolla morada",
+      "Aceituna negra"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 165
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 230
+      }
+     ]
+    },
+    {
+     "id": "carnes-frias",
+     "name": "Carnes Frías",
+     "ingredients": [
+      "Pepperoni",
+      "Salami",
+      "Jamón de pierna",
+      "Salchicha de pavo"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 180
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 260
+      }
+     ]
+    },
+    {
+     "id": "bolognesa",
+     "name": "Bolognesa",
+     "ingredients": [
+      "Carne boloñesa",
+      "Queso parmesano"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 185
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 265
+      }
+     ]
+    },
+    {
+     "id": "capricciosa",
+     "name": "Capricciosa",
+     "ingredients": [
+      "Jamón de pierna",
+      "Champiñón natural",
+      "Anchoas",
+      "Alcachofa",
+      "Aceituna negra"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 180
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 260
+      }
+     ]
+    },
+    {
+     "id": "margherita-especial",
+     "name": "Margherita Especial",
+     "ingredients": [
+      "Jitomate deshidratado",
+      "Mozzarella fresca",
+      "Aceituna negra",
+      "Albahaca fresca"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 185
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 265
+      }
+     ]
+    },
+    {
+     "id": "campirana",
+     "name": "Campirana",
+     "ingredients": [
+      "Chorizo asadero",
+      "Mozzarella fresca",
+      "Chile jalapeño"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 185
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 265
+      }
+     ]
+    },
+    {
+     "id": "arrachera",
+     "name": "Arrachera",
+     "ingredients": [
+      "Fajitas de arrachera",
+      "Pimiento morrón",
+      "Cebolla"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 180
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 260
+      }
+     ]
+    },
+    {
+     "id": "profumata",
+     "name": "Profumata",
+     "ingredients": [
+      "Queso azul",
+      "Jamón serrano"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 175
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 250
+      }
+     ]
+    },
+    {
+     "id": "suprema",
+     "name": "Suprema",
+     "ingredients": [
+      "Bolitas de carne de cerdo",
+      "Champiñón natural",
+      "Pepperoni",
+      "Pimiento verde",
+      "Aceituna negra"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 180
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 260
+      }
+     ]
+    },
+    {
+     "id": "melinda",
+     "name": "Melinda",
+     "ingredients": [
+      "Manzana verde",
+      "Nuez",
+      "Queso azul",
+      "Jamón serrano"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 180
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 260
+      }
+     ]
+    },
+    {
+     "id": "mar-y-tierra",
+     "name": "Mar y Tierra",
+     "ingredients": [
+      "Camarón",
+      "Fajitas de arrachera"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 180
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 260
+      }
+     ]
+    },
+    {
+     "id": "d-camarones",
+     "name": "D' Camarones",
+     "ingredients": [
+      "Camarón",
+      "Jitomate cherry",
+      "Calabaza italiana"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 185
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 265
+      }
+     ]
+    },
+    {
+     "id": "nicolette",
+     "name": "Nicolette",
+     "ingredients": [
+      "Jamón",
+      "Tocino",
+      "Pepperoni",
+      "Champiñón",
+      "Alcaparra",
+      "Chile de árbol"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 185
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 265
+      }
+     ]
+    },
+    {
+     "id": "parlato",
+     "name": "Parlato",
+     "ingredients": [
+      "Camarones salteados con cebolla",
+      "Salsa picante"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 185
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 265
+      }
+     ]
+    },
+    {
+     "id": "patriana",
+     "name": "Patriana",
+     "ingredients": [
+      "Camarón marinado",
+      "Pimiento morrón",
+      "Tocino"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 185
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 265
+      }
+     ]
+    },
+    {
+     "id": "mari-e-monti",
+     "name": "Mari e Monti",
+     "ingredients": [
+      "Camarón marinado",
+      "Champiñón natural"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 185
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 265
+      }
+     ]
+    },
+    {
+     "id": "gamberi",
+     "name": "Gamberi",
+     "ingredients": [
+      "Camarón marinado",
+      "Piña",
+      "Tocino",
+      "Chile chipotle"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 185
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 265
+      }
+     ]
+    },
+    {
+     "id": "nordica",
+     "name": "Nórdica",
+     "ingredients": [
+      "Salmón",
+      "Alcaparras",
+      "Aceituna negra",
+      "Queso crema"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 190
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 270
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "blancas",
+   "name": "Pizzas blancas",
+   "note": "Base de salsa Alfredo y mezcla de quesos.",
+   "extras": "pizza",
+   "items": [
+    {
+     "id": "il-forno",
+     "name": "Il Forno",
+     "ingredients": [
+      "Pera",
+      "Queso de cabra",
+      "Nuez",
+      "Romero",
+      "Un toque de miel"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 180
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 275
+      }
+     ]
+    },
+    {
+     "id": "delicata",
+     "name": "Delicata",
+     "ingredients": [
+      "Ciruela",
+      "Tocino",
+      "Jamón serrano"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 165
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 260
+      }
+     ]
+    },
+    {
+     "id": "patatina",
+     "name": "Patatina",
+     "ingredients": [
+      "Papa",
+      "Tocino",
+      "Romero"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 165
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 260
+      }
+     ]
+    },
+    {
+     "id": "poblana",
+     "name": "Poblana",
+     "ingredients": [
+      "Pollo",
+      "Rajas de chile poblano",
+      "Elote",
+      "Cebolla morada"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 170
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 265
+      }
+     ]
+    },
+    {
+     "id": "pacifica",
+     "name": "Pacífica",
+     "ingredients": [
+      "Camarón",
+      "Piña",
+      "Tocino"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 180
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 275
+      }
+     ]
+    },
+    {
+     "id": "boscaiola",
+     "name": "Boscaiola",
+     "ingredients": [
+      "Champiñones al ajillo",
+      "Camarón"
+     ],
+     "prices": [
+      {
+       "label": "Mediana 30 cm",
+       "amount": 190
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 285
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pastas",
+   "name": "Pastas",
+   "note": "Elige tu pasta: spaghetti, fetuccini, fusilli o penne.",
+   "items": [
+    {
+     "id": "pomodoro",
+     "name": "Pomodoro",
+     "description": "Pasta en salsa de tomate y albahaca.",
+     "ingredients": [
+      "Salsa de tomate",
+      "Albahaca"
+     ],
+     "prices": [
+      {
+       "label": null,
+       "amount": 115
+      }
+     ],
+     "choices": {
+      "label": "Elige tu pasta",
+      "options": [
+       "Spaghetti",
+       "Fetuccini",
+       "Fusilli",
+       "Penne"
+      ]
+     }
+    },
+    {
+     "id": "arrabiata",
+     "name": "Arrabiata",
+     "description": "Pasta en salsa de tomate y chile de árbol.",
+     "ingredients": [
+      "Salsa de tomate",
+      "Chile de árbol"
+     ],
+     "prices": [
+      {
+       "label": null,
+       "amount": 115
+      }
+     ],
+     "choices": {
+      "label": "Elige tu pasta",
+      "options": [
+       "Spaghetti",
+       "Fetuccini",
+       "Fusilli",
+       "Penne"
+      ]
+     }
+    },
+    {
+     "id": "al-burro",
+     "name": "Al Burro",
+     "description": "Pasta frita a la mantequilla con hierbas finas.",
+     "ingredients": [
+      "Mantequilla",
+      "Hierbas finas"
+     ],
+     "prices": [
+      {
+       "label": null,
+       "amount": 115
+      }
+     ],
+     "choices": {
+      "label": "Elige tu pasta",
+      "options": [
+       "Spaghetti",
+       "Fetuccini",
+       "Fusilli",
+       "Penne"
+      ]
+     }
+    },
+    {
+     "id": "amatriciana",
+     "name": "Amatriciana",
+     "description": "Pasta en salsa de tomate, tocino, cebolla y chile de árbol.",
+     "ingredients": [
+      "Salsa de tomate",
+      "Tocino",
+      "Cebolla",
+      "Chile de árbol"
+     ],
+     "prices": [
+      {
+       "label": null,
+       "amount": 125
+      }
+     ],
+     "choices": {
+      "label": "Elige tu pasta",
+      "options": [
+       "Spaghetti",
+       "Fetuccini",
+       "Fusilli",
+       "Penne"
+      ]
+     }
+    },
+    {
+     "id": "alfredo",
+     "name": "Alfredo",
+     "description": "A la crema con queso parmesano.",
+     "ingredients": [
+      "Crema",
+      "Queso parmesano"
+     ],
+     "prices": [
+      {
+       "label": null,
+       "amount": 150
+      }
+     ],
+     "choices": {
+      "label": "Elige tu pasta",
+      "options": [
+       "Spaghetti",
+       "Fetuccini",
+       "Fusilli",
+       "Penne"
+      ]
+     }
+    },
+    {
+     "id": "puttanesca",
+     "name": "Puttanesca",
+     "description": "Salsa arrabiata, anchoa, alcaparra y aceituna negra.",
+     "ingredients": [
+      "Salsa arrabiata",
+      "Anchoa",
+      "Alcaparra",
+      "Aceituna negra"
+     ],
+     "prices": [
+      {
+       "label": null,
+       "amount": 150
+      }
+     ],
+     "choices": {
+      "label": "Elige tu pasta",
+      "options": [
+       "Spaghetti",
+       "Fetuccini",
+       "Fusilli",
+       "Penne"
+      ]
+     }
+    },
+    {
+     "id": "pasta-funghi",
+     "name": "Funghi",
+     "description": "A la crema con champiñón.",
+     "ingredients": [
+      "Crema",
+      "Champiñón"
+     ],
+     "prices": [
+      {
+       "label": null,
+       "amount": 160
+      }
+     ],
+     "choices": {
+      "label": "Elige tu pasta",
+      "options": [
+       "Spaghetti",
+       "Fetuccini",
+       "Fusilli",
+       "Penne"
+      ]
+     }
+    },
+    {
+     "id": "gorgonzola",
+     "name": "Gorgonzola",
+     "description": "A la crema con queso azul.",
+     "ingredients": [
+      "Crema",
+      "Queso azul"
+     ],
+     "prices": [
+      {
+       "label": null,
+       "amount": 150
+      }
+     ],
+     "choices": {
+      "label": "Elige tu pasta",
+      "options": [
+       "Spaghetti",
+       "Fetuccini",
+       "Fusilli",
+       "Penne"
+      ]
+     }
+    },
+    {
+     "id": "carbonara",
+     "name": "Carbonara",
+     "description": "Pasta frita con tocino en salsa cremosa con huevo y queso parmesano.",
+     "ingredients": [
+      "Tocino",
+      "Salsa cremosa",
+      "Huevo",
+      "Queso parmesano"
+     ],
+     "prices": [
+      {
+       "label": null,
+       "amount": 170
+      }
+     ],
+     "choices": {
+      "label": "Elige tu pasta",
+      "options": [
+       "Spaghetti",
+       "Fetuccini",
+       "Fusilli",
+       "Penne"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "especialidades-pastas",
+   "name": "Especialidades en pastas",
+   "short": "Pastas especiales",
+   "note": "Elige tu pasta: spaghetti, fetuccini, fusilli o penne.",
+   "items": [
+    {
+     "id": "4-quesos",
+     "name": "4 Quesos",
+     "description": "Salsa cremosa de combinación de quesos: mozzarella, queso azul, manchego y parmesano.",
+     "ingredients": [
+      "Mozzarella",
+      "Queso azul",
+      "Manchego",
+      "Parmesano"
+     ],
+     "prices": [
+      {
+       "label": null,
+       "amount": 165
+      }
+     ],
+     "choices": {
+      "label": "Elige tu pasta",
+      "options": [
+       "Spaghetti",
+       "Fetuccini",
+       "Fusilli",
+       "Penne"
+      ]
+     }
+    },
+    {
+     "id": "pasta-bolognesa",
+     "name": "Bolognesa",
+     "description": "Tradicional salsa bolognesa en salsa pomodoro.",
+     "ingredients": [
+      "Salsa bolognesa",
+      "Salsa pomodoro"
+     ],
+     "prices": [
+      {
+       "label": null,
+       "amount": 180
+      }
+     ],
+     "choices": {
+      "label": "Elige tu pasta",
+      "options": [
+       "Spaghetti",
+       "Fetuccini",
+       "Fusilli",
+       "Penne"
+      ]
+     }
+    },
+    {
+     "id": "di-bosco",
+     "name": "Di Bosco",
+     "description": "Salsa cremosa con variedad de hongos.",
+     "ingredients": [
+      "Salsa cremosa",
+      "Portobello",
+      "Setas",
+      "Champiñón"
+     ],
+     "prices": [
+      {
+       "label": null,
+       "amount": 185
+      }
+     ],
+     "choices": {
+      "label": "Elige tu pasta",
+      "options": [
+       "Spaghetti",
+       "Fetuccini",
+       "Fusilli",
+       "Penne"
+      ]
+     }
+    },
+    {
+     "id": "pasta-camarones",
+     "name": "D' Camarones",
+     "description": "Camarón, calabaza italiana y jitomate cherry.",
+     "ingredients": [
+      "Camarón",
+      "Calabaza italiana",
+      "Jitomate cherry"
+     ],
+     "prices": [
+      {
+       "label": null,
+       "amount": 185
+      }
+     ],
+     "choices": {
+      "label": "Elige tu pasta",
+      "options": [
+       "Spaghetti",
+       "Fetuccini",
+       "Fusilli",
+       "Penne"
+      ]
+     }
+    },
+    {
+     "id": "gamberona",
+     "name": "Gamberona",
+     "description": "Camarón salteado en salsa cremosa de tomate con un toque de picante.",
+     "ingredients": [
+      "Camarón",
+      "Salsa cremosa de tomate",
+      "Toque de picante"
+     ],
+     "prices": [
+      {
+       "label": null,
+       "amount": 185
+      }
+     ],
+     "choices": {
+      "label": "Elige tu pasta",
+      "options": [
+       "Spaghetti",
+       "Fetuccini",
+       "Fusilli",
+       "Penne"
+      ]
+     }
+    },
+    {
+     "id": "lasagna-bolognese",
+     "name": "Lasagna Bolognese",
+     "prices": [
+      {
+       "label": null,
+       "amount": 190
+      }
+     ]
+    },
+    {
+     "id": "al-salmone",
+     "name": "Al Salmone",
+     "description": "A la crema con salmón.",
+     "ingredients": [
+      "Crema",
+      "Salmón"
+     ],
+     "prices": [
+      {
+       "label": null,
+       "amount": 185
+      }
+     ],
+     "choices": {
+      "label": "Elige tu pasta",
+      "options": [
+       "Spaghetti",
+       "Fetuccini",
+       "Fusilli",
+       "Penne"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "paninis",
+   "name": "Paninis",
+   "note": "Los originales: el pan se elabora al momento. Todos llevan queso manchego gratinado, lechuga y jitomate.",
+   "items": [
+    {
+     "id": "traviata",
+     "name": "Traviata",
+     "ingredients": [
+      "Jamón de pierna",
+      "Champiñón"
+     ],
+     "prices": [
+      {
+       "label": null,
+       "amount": 125
+      }
+     ]
+    },
+    {
+     "id": "rigoletto",
+     "name": "Rigoletto",
+     "ingredients": [
+      "Jamón serrano"
+     ],
+     "prices": [
+      {
+       "label": null,
+       "amount": 130
+      }
+     ]
+    },
+    {
+     "id": "rugantino",
+     "name": "Rugantino",
+     "ingredients": [
+      "Salami",
+      "Jamón",
+      "Pepperoni"
+     ],
+     "prices": [
+      {
+       "label": null,
+       "amount": 145
+      }
+     ]
+    },
+    {
+     "id": "verona",
+     "name": "Verona",
+     "ingredients": [
+      "Pollo grill"
+     ],
+     "prices": [
+      {
+       "label": null,
+       "amount": 135
+      }
+     ]
+    },
+    {
+     "id": "frutteto",
+     "name": "Frutteto",
+     "ingredients": [
+      "Calabaza italiana",
+      "Champiñón",
+      "Pimiento morrón",
+      "Berenjena",
+      "Panela gratinada"
+     ],
+     "prices": [
+      {
+       "label": null,
+       "amount": 155
+      }
+     ]
+    },
+    {
+     "id": "sorrento",
+     "name": "Sorrento",
+     "ingredients": [
+      "Fajitas de arrachera",
+      "Pimiento morrón",
+      "Cebolla caramelizada"
+     ],
+     "prices": [
+      {
+       "label": null,
+       "amount": 155
+      }
+     ]
+    },
+    {
+     "id": "tritone",
+     "name": "Tritone",
+     "ingredients": [
+      "Camarón",
+      "Pimiento morrón"
+     ],
+     "prices": [
+      {
+       "label": null,
+       "amount": 160
+      }
+     ]
+    },
+    {
+     "id": "nabucco",
+     "name": "Nabucco",
+     "ingredients": [
+      "Salmón",
+      "Queso Philadelphia"
+     ],
+     "prices": [
+      {
+       "label": null,
+       "amount": 165
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "calzone-focaccia",
+   "name": "Calzone y focaccia",
+   "short": "Calzone",
+   "note": "Hechos al momento.",
+   "items": [
+    {
+     "id": "calzone",
+     "name": "Calzone",
+     "description": "Empanada que se elabora al momento con la masa de pizza, rellena de queso mozzarella y un ingrediente a elegir.",
+     "ingredients": [
+      "Masa de pizza",
+      "Queso mozzarella"
+     ],
+     "prices": [
+      {
+       "label": "Chico 25 cm",
+       "amount": 140
+      },
+      {
+       "label": "Grande 35 cm",
+       "amount": 180
+      }
+     ],
+     "choices": {
+      "label": "Elige un ingrediente",
+      "options": [
+       "Jamón",
+       "Pepperoni",
+       "Salchicha de pavo"
+      ]
+     }
+    },
+    {
+     "id": "focaccia",
+     "name": "Focaccia",
+     "description": "Pan elaborado al momento.",
+     "prices": [
+      {
+       "label": null,
+       "amount": 60
+      }
+     ],
+     "choices": {
+      "label": "Elige cómo la quieres",
+      "options": [
+       "Con aceite de oliva y especias",
+       "Con salsa pomodoro"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ensaladas",
+   "name": "Ensaladas",
+   "items": [
+    {
+     "id": "cesar",
+     "name": "César",
+     "ingredients": [
+      "Lechuga orejona",
+      "Queso parmesano",
+      "Crutones",
+      "Aderezo césar"
+     ],
+     "prices": [
+      {
+       "label": null,
+       "amount": 100
+      }
+     ],
+     "addons": [
+      {
+       "label": "Con pollo",
+       "amount": 55
+      }
+     ]
+    },
+    {
+     "id": "mixta",
+     "name": "Mixta",
+     "ingredients": [
+      "Mixto de lechugas",
+      "Jitomate",
+      "Pepino",
+      "Cebolla",
+      "Pimiento morrón",
+      "Manzana verde"
+     ],
+     "prices": [
+      {
+       "label": null,
+       "amount": 100
+      }
+     ],
+     "choices": {
+      "label": "Elige tu aderezo",
+      "options": [
+       "Ranch",
+       "César",
+       "Miel-mostaza"
+      ]
+     },
+     "addons": [
+      {
+       "label": "Con pollo",
+       "amount": 55
+      }
+     ]
+    },
+    {
+     "id": "de-la-casa",
+     "name": "De la Casa",
+     "ingredients": [
+      "Mixto de lechugas",
+      "Fresa",
+      "Manzana verde",
+      "Piña",
+      "Arándanos",
+      "Almendra fileteada",
+      "Pollo grill 80 g",
+      "Aderezo miel-mostaza"
+     ],
+     "prices": [
+      {
+       "label": null,
+       "amount": 150
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pizza-dulce",
+   "name": "Pizza dulce",
+   "items": [
+    {
+     "id": "pizza-dulce",
+     "name": "Pizza Dulce",
+     "description": "Arma la tuya: una base y dos toppings.",
+     "prices": [
+      {
+       "label": "25 cm, 1 base y 2 toppings",
+       "amount": 150
+      }
+     ],
+     "groups": [
+      {
+       "label": "Elige la base",
+       "options": [
+        "Nutella",
+        "Queso crema Philadelphia"
+       ]
+      },
+      {
+       "label": "Elige dos toppings",
+       "options": [
+        "Fresa",
+        "Plátano",
+        "Manzana verde",
+        "Almendras",
+        "Nuez",
+        "Galleta Oreo",
+        "M&M's",
+        "Chocolate Hershey's",
+        "Cookies & Cream",
+        "Kit Kat",
+        "Snickers",
+        "Kinder Bueno",
+        "Lechera",
+        "Chocolate líquido"
+       ]
+      }
+     ],
+     "addons": [
+      {
+       "label": "Topping extra de frutas o cereales",
+       "amount": 25
+      },
+      {
+       "label": "Topping extra de chocolates",
+       "amount": 35
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bebidas",
+   "name": "Bebidas",
+   "items": [
+    {
+     "id": "agua-natural",
+     "name": "Agua natural",
+     "prices": [
+      {
+       "label": null,
+       "amount": 20
+      }
+     ]
+    },
+    {
+     "id": "agua-mineral",
+     "name": "Agua mineral",
+     "prices": [
+      {
+       "label": null,
+       "amount": 35
+      }
+     ]
+    },
+    {
+     "id": "refresco-de-lata",
+     "name": "Refresco de lata",
+     "prices": [
+      {
+       "label": null,
+       "amount": 35
+      }
+     ]
+    },
+    {
+     "id": "limonada",
+     "name": "Limonada",
+     "prices": [
+      {
+       "label": null,
+       "amount": 55
+      },
+      {
+       "label": null,
+       "amount": 75
+      }
+     ]
+    },
+    {
+     "id": "naranjada",
+     "name": "Naranjada",
+     "prices": [
+      {
+       "label": null,
+       "amount": 55
+      },
+      {
+       "label": null,
+       "amount": 75
+      }
+     ]
+    },
+    {
+     "id": "agua-fresca",
+     "name": "Agua fresca",
+     "description": "De fruta natural.",
+     "prices": [
+      {
+       "label": null,
+       "amount": 45
+      },
+      {
+       "label": null,
+       "amount": 65
+      }
+     ]
+    },
+    {
+     "id": "jarra-de-clericot",
+     "name": "Jarra de clericot",
+     "prices": [
+      {
+       "label": "1 litro",
+       "amount": 235
+      }
+     ]
+    },
+    {
+     "id": "americano",
+     "name": "Americano",
+     "prices": [
+      {
+       "label": null,
+       "amount": 45
+      }
+     ],
+     "hot": true
+    },
+    {
+     "id": "capuccino",
+     "name": "Capuccino",
+     "prices": [
+      {
+       "label": null,
+       "amount": 59
+      }
+     ],
+     "hot": true
+    },
+    {
+     "id": "latte",
+     "name": "Latte",
+     "prices": [
+      {
+       "label": null,
+       "amount": 65
+      }
+     ],
+     "hot": true
+    }
+   ]
+  }
+ ]
+}

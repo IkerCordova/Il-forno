@@ -1,0 +1,48 @@
+---
+import '../styles/global.css';
+import youngSerif from '@fontsource/young-serif/files/young-serif-latin-400-normal.woff2?url';
+import montserrat from '@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2?url';
+import { negocio } from '../lib/negocio';
+
+interface Props { titulo: string; descripcion: string; esquema?: object; indexar?: boolean }
+const base = import.meta.env.BASE_URL;
+// Solo el dominio del restaurante aparece en buscadores; una demostración nunca compite con él
+const oficial = Astro.site?.hostname === 'www.ilfornopizzeriatepic.com';
+const { titulo, descripcion, esquema, indexar = oficial } = Astro.props;
+const canonica = new URL(Astro.url.pathname, Astro.site);
+const og = new URL(`${base}og.jpg`, Astro.site);
+---
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    {indexar ? <link rel="canonical" href={canonica} /> : <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#160d04" />
+    <meta property="og:type" content="restaurant" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:site_name" content={negocio.nombre} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logotipo de Il Forno Pizzería sobre una Margherita Especial" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href={`${base}icono-48.png`} type="image/png" sizes="48x48" />
+    <link rel="icon" href={`${base}icono-192.png`} type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href={`${base}icono-180.png`} />
+    <link rel="manifest" href={`${base}manifest.webmanifest`} />
+    <link rel="preload" href={youngSerif} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={montserrat} as="font" type="font/woff2" crossorigin />
+    <Fragment set:html={`<style>@font-face{font-family:"Young Serif";src:url(${youngSerif}) format("woff2");font-display:swap}@font-face{font-family:Montserrat;src:url(${montserrat}) format("woff2");font-weight:100 900;font-display:swap}</style>`} />
+    <slot name="cabeza" />
+    {esquema && <script is:inline type="application/ld+json" set:html={JSON.stringify(esquema)} />}
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

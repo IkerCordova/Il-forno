@@ -1,0 +1,79 @@
+---
+import LogoVivo from './LogoVivo.astro';
+import Icono from './Icono.astro';
+import { getImage } from 'astro:assets';
+import ancha from '../assets/portada/ancha.png';
+import media from '../assets/portada/media.png';
+import alta from '../assets/portada/alta.png';
+import { negocio } from '../lib/negocio';
+const srcs = async (src: ImageMetadata, widths: number[]) => (await getImage({ src, widths, format: 'avif', quality: 62 })).srcSet.attribute;
+const [sAncha, sMedia, sAlta] = await Promise.all([srcs(ancha, [1280, 1920, 2400]), srcs(media, [820, 1240, 1640]), srcs(alta, [420, 720, 1080])]);
+const respaldo = await getImage({ src: ancha, width: 1920, format: 'webp', quality: 78 });
+---
+<section id="inicio" class="portada" data-portada>
+  <picture class="fija" data-fija>
+    <source media="(max-aspect-ratio: 3/5)" type="image/avif" srcset={sAlta} sizes="100vw" />
+    <source media="(max-aspect-ratio: 1/1)" type="image/avif" srcset={sMedia} sizes="100vw" />
+    <source type="image/avif" srcset={sAncha} sizes="100vw" />
+    <img src={respaldo.src} width={ancha.width} height={ancha.height} alt="Margherita Especial de Il Forno recién salida del horno, con mozzarella, aceituna negra, jitomate deshidratado y albahaca" fetchpriority="high" decoding="async" />
+  </picture>
+  <canvas id="horno" aria-hidden="true"></canvas>
+  <div class="texto" data-texto>
+    <h1><span>El auténtico</span> <span>sabor de Italia</span></h1>
+    <p class="bajada">Pizzas hechas 100% a mano en horno de piedra, en Tepic.</p>
+    <div class="acciones">
+      <a class="boton" href="#menu">Explorar menú</a>
+      <a class="boton linea" href="#conoce">Conoce Il Forno</a>
+    </div>
+  </div>
+  <div class="esquina izq" data-esquina><a href="#ubicacion"><Icono nombre="mapa" /><span>{negocio.direccion.calle}<br />{negocio.direccion.colonia}</span></a></div>
+  <div class="esquina der" data-esquina><p data-estado>{negocio.horario.texto}</p><a href={`tel:${negocio.telefono.marcar}`}>{negocio.telefono.texto}</a></div>
+</section>
+
+<div class="intro" data-intro aria-hidden="true">
+  <div class="brasa"></div>
+  <div class="velo"></div>
+  <div class="logo-intro" data-logo-intro><LogoVivo /></div>
+</div>
+<button class="saltar" type="button" data-saltar>Saltar entrada</button>
+
+<style>
+  .portada { position: sticky; top: 0; height: 100svh; min-height: 30rem; overflow: clip; background: #0d0702; z-index: 0; }
+  .fija img, canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+  canvas { opacity: 0; transition: opacity 0.6s ease; }
+  canvas:global([data-lista]) { opacity: 1; }
+  .texto { position: absolute; inset: calc(var(--nav) + 2.6svh) var(--margen) auto; height: calc(46.5svh - var(--nav)); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  h1 { font-size: min(8vw, 12.6svh, 8.2rem); line-height: 0.96; color: #fff; }
+  h1 span { display: inline-block; white-space: nowrap; }
+  .bajada { margin-top: 1.9svh; color: var(--sobre-noche); font-weight: 500; font-size: clamp(1rem, 1.35vw, 1.2rem); max-width: 46rem; }
+  .acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; margin-top: 2.8svh; }
+  .esquina { position: absolute; bottom: 2.2rem; max-width: 10.5rem; text-wrap: balance; font-size: 0.95rem; line-height: 1.45; font-weight: 500; }
+  .esquina a { text-decoration: none; display: inline-flex; gap: 0.6rem; align-items: flex-start; padding-block: 0.35rem; }
+  .esquina :global(svg) { width: 1.3rem; height: 1.3rem; margin-top: 0.1rem; }
+  .izq { left: var(--margen); } .der { right: var(--margen); text-align: right; } .der a { font-weight: 700; }
+  @media (hover: hover) { .esquina a:hover { text-decoration: underline; } }
+  @media (max-width: 1240px) { .esquina { display: none; } }
+  @media (max-aspect-ratio: 1/1), (max-width: 860px) {
+    .esquina.der { display: block; max-width: none; }
+    .esquina.izq { display: none; }
+    .esquina.der { inset: auto 0 calc(var(--barra-movil) + 0.6rem); text-align: center; right: 0; } .esquina.der a { display: none; }
+    .esquina.der p { display: inline-block; background: rgb(13 7 2 / 0.86); padding: 0.4rem 0.9rem; border-radius: 3px; font-size: 0.9rem; }
+    .texto { height: calc(56svh - var(--nav)); }
+    h1 { font-size: min(13.2vw, 10svh); line-height: 1; }
+    h1 span { display: block; }
+    .bajada { max-width: 19rem; margin-top: 2svh; }
+    .acciones { flex-direction: column; width: min(100%, 19rem); align-items: stretch; margin-top: 2.6svh; gap: 0.6rem; }
+  }
+  @media (max-height: 640px) and (max-width: 860px) { .bajada { display: none; } }
+  @media (max-height: 520px) and (min-aspect-ratio: 1/1) { .bajada, .esquina { display: none; } .portada { min-height: 20rem; } .texto { height: auto; } .boton { min-height: 2.75rem; } }
+
+  .intro, .saltar { display: none; }
+  :global(.con-intro) .intro { display: block; position: fixed; inset: 0; z-index: 40; overflow: clip; }
+  .brasa { position: absolute; inset: 0; background: radial-gradient(60vmax 42vmax at 50% 62%, rgb(210 101 8 / 0.34), transparent 70%), #0d0702; animation: respira 1.4s ease-in-out infinite alternate; }
+  @keyframes respira { from { filter: brightness(0.75); } }
+  .velo { position: absolute; inset: 0; opacity: 0; background: radial-gradient(75vmax 48vmax at 50% 38%, rgb(13 7 2 / 0.86), rgb(13 7 2 / 0.35) 60%, transparent); }
+  .logo-intro { position: absolute; left: 50%; top: 36%; width: min(76vw, 40rem); translate: -50% -50%; transform-origin: 50% 50%; will-change: transform; }
+  :global(.con-intro) .saltar { display: block; position: fixed; z-index: 41; right: var(--margen); bottom: calc(1.4rem + env(safe-area-inset-bottom)); padding: 0.75rem 1.1rem; font-weight: 600; font-size: 0.95rem; color: var(--sobre-noche); background: rgb(13 7 2 / 0.72); border-radius: 3px; }
+  :global(.con-intro) :global(.nav), :global(.con-intro) :global(.barra-movil) { visibility: hidden; }
+  :global(html.con-intro) { overflow: hidden; }
+</style>

@@ -1,0 +1,52 @@
+---
+import Icono from './Icono.astro';
+import { negocio } from '../lib/negocio';
+interface Props { raiz?: string }
+const { raiz = '' } = Astro.props;
+const izq = [['Menú', '#menu'], ['Conoce Il Forno', '#conoce']], der = [['Galería', '#galeria'], ['Ubicación', '#ubicacion']];
+---
+<header class="nav" data-nav>
+  <button class="abrir" type="button" data-abre="navegacion" aria-haspopup="dialog"><Icono nombre="menu" /><span class="oculto">Abrir navegación</span></button>
+  <nav aria-label="Principal" class="lado">
+    {izq.map(([t, h]) => <a href={raiz + h}>{t}</a>)}
+  </nav>
+  <a class="marca" href={raiz || '#inicio'} data-logo-nav aria-label="Il Forno Pizzería, inicio"><img src={`${import.meta.env.BASE_URL}logo-claro.svg`} width="3160" height="1210" alt="" /></a>
+  <nav aria-label="Secundaria" class="lado der">
+    {der.map(([t, h]) => <a href={raiz + h}>{t}</a>)}
+    <button class="boton pedir" type="button" data-abre="pedir" aria-haspopup="dialog">Pedir<span class="cuenta" data-cuenta hidden></span></button>
+  </nav>
+  <a class="llamar" href={`tel:${negocio.telefono.marcar}`}><Icono nombre="telefono" /><span class="oculto">Llamar al {negocio.telefono.texto}</span></a>
+</header>
+
+<dialog id="navegacion" class="cajon" aria-label="Navegación">
+  <div class="arriba"><img src={`${import.meta.env.BASE_URL}logo-claro.svg`} width="3160" height="1210" alt="Il Forno Pizzería" /><button type="button" data-cierra><Icono nombre="cerrar" /><span class="oculto">Cerrar navegación</span></button></div>
+  <ul>{[...izq, ...der].map(([t, h]) => <li><a href={raiz + h} data-cierra>{t}</a></li>)}</ul>
+  <p>{negocio.horario.texto}<br /><a href={`tel:${negocio.telefono.marcar}`}>{negocio.telefono.texto}</a></p>
+</dialog>
+
+<style>
+  .nav { position: fixed; z-index: 30; inset: 0 0 auto; height: var(--nav); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding-inline: var(--margen); color: var(--sobre-noche); transition: background-color 0.3s ease; }
+  .nav:global([data-solido]) { background: var(--noche); }
+  .marca { width: 8.4rem; padding-block: 0.4rem; }
+  .lado { display: flex; gap: clamp(1.2rem, 2.6vw, 2.6rem); align-items: center; font-weight: 550; font-size: 0.97rem; }
+  .lado.der { justify-content: flex-end; }
+  .lado a { text-decoration: none; padding-block: 0.75rem; background: linear-gradient(90deg, var(--verde-logo) 50%, var(--rojo-logo) 50%) 50% calc(100% - 0.4rem) / 0 3px no-repeat; transition: background-size 0.3s var(--ease-out); }
+  @media (hover: hover) { .lado a:hover { background-size: 100% 3px; } }
+  .pedir { min-height: 2.75rem; padding: 0.5rem 1.35rem; }
+  .cuenta { background: #fff; color: var(--rojo-hondo); min-width: 1.45rem; border-radius: 1rem; padding: 0.1rem 0.35rem; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+  .abrir, .llamar { display: none; width: 2.9rem; height: 2.9rem; place-items: center; }
+  .abrir :global(svg), .llamar :global(svg), .arriba :global(button svg) { width: 1.6rem; height: 1.6rem; }
+  @media (max-width: 860px) {
+    .lado { display: none; }
+    .abrir, .llamar { display: grid; }
+    .abrir { margin-left: -0.6rem; } .llamar { justify-self: end; margin-right: -0.6rem; }
+    .marca { width: 6.9rem; }
+  }
+  .cajon { position: fixed; inset: 0; width: 100%; height: 100%; background: var(--noche); color: var(--sobre-noche); padding: 0 var(--margen) calc(2rem + env(safe-area-inset-bottom)); }
+  .cajon[open] { display: flex; flex-direction: column; justify-content: space-between; animation: baja 0.4s var(--ease-drawer); }
+  @keyframes baja { from { transform: translateY(-100%); } }
+  .arriba { display: flex; align-items: center; justify-content: space-between; height: var(--nav); }
+  .arriba img { width: 6.9rem; } .arriba button { width: 2.9rem; height: 2.9rem; display: grid; place-items: center; margin-right: -0.6rem; }
+  .cajon li a { display: block; font-family: var(--titulo); font-size: clamp(2.4rem, 12vw, 4rem); line-height: 1.1; padding-block: 0.45rem; text-decoration: none; }
+  .cajon p { color: var(--sobre-noche-suave); } .cajon p a { display: inline-block; padding-block: 0.6rem; color: var(--sobre-noche); font-weight: 650; }
+</style>

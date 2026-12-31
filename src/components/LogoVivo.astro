@@ -1,0 +1,25 @@
+---
+/** El logotipo original, vectorizado, con el trazo de la pluma para revelarlo en el orden de la mano. */
+import logo from '../data/logo.json';
+---
+<svg class="logo-vivo" viewBox={logo.viewBox} aria-hidden="true">
+  <defs>
+    {logo.strokes.map((s, i) => (
+      <mask id={`pluma-${i}`} maskUnits="userSpaceOnUse" x="0" y="0" width="3400" height="1400">
+        <path class="pluma" d={s.pen} pathLength="1" fill="none" stroke="#fff" stroke-width={s.w} stroke-linejoin="round" />
+      </mask>
+    ))}
+  </defs>
+  <g fill="#fff">{logo.strokes.map((s, i) => <path d={s.d} mask={`url(#pluma-${i})`} />)}</g>
+  <path class="bloque izq" fill="#029236" d={logo.left} />
+  <path class="bloque der" fill="#fa2214" d={logo.right} />
+  <path class="palabra" fill="#fff" d={logo.word} />
+</svg>
+<style>
+  .logo-vivo { width: 100%; height: auto; overflow: visible; }
+  .pluma { stroke-dasharray: 1.02 1.02; stroke-dashoffset: 1.02; }
+  .bloque { transform: scaleX(var(--abre, 0)); transform-box: fill-box; }
+  .izq { transform-origin: 100% 50%; }
+  .der { transform-origin: 0 50%; }
+  .palabra { opacity: 0; }
+</style>

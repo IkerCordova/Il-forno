@@ -1,0 +1,74 @@
+:root {
+  --noche: #160d04;
+  --cafe: #301e06;
+  --trigo: #f2e0c5;
+  --trigo-claro: #f9efdf;
+  --trigo-hondo: #e5cda6;
+  --rojo: #d13535;
+  --rojo-hondo: #ab2121;
+  --vino: #60191d;
+  --verde-logo: #029236;
+  --rojo-logo: #fa2214;
+  --tinta: #26170a;
+  --tinta-suave: #5f4522;
+  --sobre-noche: #f6ead6;
+  --sobre-noche-suave: #cdb793;
+
+  --titulo: "Young Serif", "Iowan Old Style", Georgia, serif;
+  --texto: Montserrat, "Avenir Next", "Segoe UI", system-ui, sans-serif;
+
+  --margen: clamp(1.15rem, 4.4vw, 5rem);
+  --ancho: 84rem;
+  --nav: 4.75rem;
+  --barra-movil: 0px;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+@media (max-width: 860px) { :root { --nav: 3.75rem; --barra-movil: calc(3.9rem + env(safe-area-inset-bottom)); } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--noche); scroll-padding-top: calc(var(--nav) + 0.5rem); }
+html.lenis, html.lenis body { height: auto; }
+html.lenis.lenis-stopped { overflow: clip; }
+html:has(dialog[open]) { overflow: hidden; }
+body { margin: 0; font-family: var(--texto); font-size: 1.0625rem; line-height: 1.55; color: var(--sobre-noche); background: var(--noche); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; overflow-x: clip; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+h1, h2, h3, h4 { font-family: var(--titulo); font-weight: 400; line-height: 1.02; letter-spacing: -0.015em; text-wrap: balance; }
+p { text-wrap: pretty; }
+ul, ol { list-style: none; }
+img, svg, canvas, iframe { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+:focus-visible { outline: 3px solid var(--foco, #ffc46b); outline-offset: 3px; border-radius: 2px; }
+::selection { background: var(--rojo); color: #fff; }
+[hidden] { display: none !important; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.salto { position: fixed; z-index: 100; left: 1rem; top: -5rem; background: var(--trigo); color: var(--tinta); padding: 0.8rem 1.2rem; }
+.salto:focus { top: 1rem; }
+
+.boton { --fondo: var(--rojo); --letra: #fff; display: inline-flex; align-items: center; justify-content: center; gap: 0.65rem; min-height: 3.25rem; padding: 0.8rem 1.7rem; background: var(--fondo); color: var(--letra); font-weight: 650; font-size: 1rem; line-height: 1.15; text-align: center; text-decoration: none; border-radius: 3px; border: 0; transition: background-color 0.2s ease, color 0.2s ease, transform 0.16s var(--ease-out); touch-action: manipulation; }
+.boton:active { transform: scale(0.97); }
+.boton svg { width: 1.25rem; height: 1.25rem; flex: none; }
+.boton.linea { --fondo: transparent; --letra: currentColor; box-shadow: inset 0 0 0 1.5px currentColor; }
+.boton.trigo { --fondo: var(--trigo); --letra: var(--tinta); }
+@media (hover: hover) {
+  .boton:hover { --fondo: var(--rojo-hondo); }
+  .boton.linea:hover { --fondo: var(--trigo); --letra: var(--tinta); box-shadow: none; }
+  .boton.trigo:hover { --fondo: #fff; }
+}
+
+/* La barra del logotipo: verde y rojo que nacen del centro */
+.tricolor { display: block; height: 4px; background: linear-gradient(90deg, var(--verde-logo) 0 50%, var(--rojo-logo) 50% 100%); }
+
+.contenido { width: 100%; max-width: calc(var(--ancho) + 2 * var(--margen)); margin-inline: auto; padding-inline: var(--margen); }
+
+dialog { color: inherit; border: 0; padding: 0; max-width: none; max-height: none; overscroll-behavior: contain; }
+dialog::backdrop { background: rgb(13 7 2 / 0.72); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

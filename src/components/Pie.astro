@@ -1,0 +1,20 @@
+---
+import { negocio as n } from '../lib/negocio';
+interface Props { raiz?: string }
+const { raiz = '' } = Astro.props;
+const anio = new Date().getFullYear();
+---
+<footer class="pie">
+  <div class="contenido">
+    <img src={`${import.meta.env.BASE_URL}logo-claro.svg`} width="3160" height="1210" alt="Il Forno Pizzería" loading="lazy" />
+    <p class="lema">{n.lema}</p>
+    <nav aria-label="Pie de página"><a href={`${raiz}#menu`}>Menú</a><a href={`${raiz}#conoce`}>Conoce Il Forno</a><a href={`${raiz}#galeria`}>Galería</a><a href={`${raiz}#ubicacion`}>Ubicación</a></nav>
+    <p class="legal">{n.direccion.calle}, {n.direccion.colonia}, {n.direccion.ciudad}. © {anio} {n.nombre}</p>
+  </div>
+</footer>
+<style>
+  .pie { position: relative; z-index: 2; background: var(--noche); color: var(--sobre-noche-suave); padding-block: clamp(3.5rem, 7vw, 6rem) calc(2rem + var(--barra-movil)); text-align: center; }
+  img { width: min(22rem, 68vw); margin-inline: auto; } .lema { margin-top: 1.4rem; font-family: var(--titulo); font-size: 1.5rem; color: #fff; }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.9rem; margin-top: 1.6rem; } nav a { padding-block: 0.7rem; color: var(--sobre-noche); text-decoration: none; font-weight: 550; } @media (hover: hover) { nav a:hover { text-decoration: underline; } }
+  .legal { margin-top: 1.8rem; font-size: 0.93rem; }
+</style>

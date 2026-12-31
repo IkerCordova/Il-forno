@@ -1,0 +1,137 @@
+---
+import Tarjeta from './Tarjeta.astro';
+import Precios from './Precios.astro';
+import Icono from './Icono.astro';
+import { categorias, etiquetas, extrasPizza, filtros, fotoDe, pesos, textoBusqueda } from '../lib/menu';
+
+/** Reparte las fotos en filas de 2 y 3 para que la retícula nunca deje huecos. */
+function filas(n: number): number[] {
+  if (n === 1) return [1];
+  const r: number[] = []; let q = n, dos = true;
+  while (q > 0) { let k = dos ? 2 : 3; if (q === 4) k = 2; if (q === 3) k = 3; if (q <= 2) k = q; r.push(k); q -= k; dos = !dos; }
+  return r;
+}
+type Lugar = { l: 'grande' | 'media' | 'chica' | 'sola'; s: number; a: number };
+function lugares(n: number): Lugar[] {
+  let par = 0;
+  return filas(n).flatMap((k): Lugar[] => k === 1 ? [{ l: 'sola', s: 12, a: 27 }] : k === 3 ? [1, 2, 3].map((): Lugar => ({ l: 'chica', s: 4, a: 19 })) : par++ % 2 ? [{ l: 'media', s: 5, a: 26 }, { l: 'grande', s: 7, a: 26 }] : [{ l: 'grande', s: 7, a: 26 }, { l: 'media', s: 5, a: 26 }]);
+}
+/** En el celular: una grande, dos chicas, y así. */
+const movil = (i: number, n: number) => { const m = i % 3, queda = n - (i - m); return queda === 2 ? 1 : m === 0 ? 2 : 1; };
+const total = categorias.reduce((s, c) => s + c.items.length, 0);
+---
+<section id="menu" class="carta" aria-labelledby="titulo-menu">
+  <div class="rotulo" data-rotulo><span class="verde"></span><h2 id="titulo-menu">Menú</h2><span class="rojo"></span></div>
+
+  <div class="mando" data-mando>
+    <div class="fichas" data-fichas aria-label="Categorías del menú">
+      {categorias.map((c, i) => <a href={`#menu-${c.id}`} id={`tab-${c.id}`} data-tab={c.id} data-activo={i === 0 ? '' : undefined}>{c.short ?? c.name}</a>)}
+      <i class="marcador" data-marcador aria-hidden="true"></i>
+    </div>
+  </div>
+
+  <div class="contenido">
+    <form class="buscar" role="search" data-buscar>
+      <label class="campo"><Icono nombre="buscar" /><span class="oculto">Buscar en el menú</span><input type="search" name="q" placeholder="Busca un platillo o ingrediente" autocomplete="off" enterkeyhint="search" /></label>
+      <div class="antojos" role="group" aria-label="Filtrar por antojo">
+        {filtros.map((f) => <button type="button" data-filtro={f.id} aria-pressed="false">{f.nombre}</button>)}
+      </div>
+    </form>
+    <p class="resultado" role="status" data-resultado></p>
+
+    {categorias.map((c, i) => {
+      const con = c.items.filter((p) => fotoDe(p.id)), sin = c.items.filter((p) => !fotoDe(p.id)), l = lugares(con.length), sig = categorias[(i + 1) % categorias.length];
+      return (
+        <section class="panel" id={`menu-${c.id}`} data-panel={c.id} data-activo={i === 0 ? '' : undefined} aria-labelledby={`h-${c.id}`}>
+          <header><h3 id={`h-${c.id}`}>{c.name}</h3>{c.note && <p>{c.note}</p>}</header>
+          {con.length > 0 && <ul class="fotos">{con.map((p, k) => <Tarjeta platillo={p} categoria={c} lugar={l[k].l} doble={movil(k, con.length) === 2} />)}</ul>}
+          <Fragment set:html={con.length ? `<style>${con.map((p, k) => `[data-platillo="${p.id}"].tarjeta{--s:${l[k].s};--sm:${movil(k, con.length)};--alto-d:${l[k].a}rem;--alto-m:${movil(k, con.length) === 2 ? 'min(74vw,21rem)' : '42vw'}}`).join('')}</style>` : ''} />
+          {sin.length > 0 && (
+            <ul class:list={['lista', { corta: sin.length < 5 }]}>
+              {sin.map((p) => (
+                <li data-platillo={p.id} data-tags={etiquetas(p, c.id).join(' ')} data-texto={textoBusqueda(p, c)}>
+                  <h4><button type="button" data-ficha={p.id} aria-haspopup="dialog">{p.name}</button></h4>
+                  {(p.description || p.ingredients?.length) && <p>{p.description ?? p.ingredients!.join(', ')}</p>}
+                  <Precios platillo={p} />
+                </li>
+              ))}
+            </ul>
+          )}
+          {c.extras === 'pizza' && (
+            <details class="extras"><summary>Ingredientes extra</summary><ul>{extrasPizza.map((e) => <li><span>{e.label}</span><b>{pesos(e.amount)}</b></li>)}</ul></details>
+          )}
+          <a class="siguiente" href={`#menu-${sig.id}`} data-sigue={sig.id}><span>{i === categorias.length - 1 ? 'Volver a' : 'Sigue con'}</span> {sig.name}</a>
+        </section>
+      );
+    })}
+    <div class="vacio" data-vacio hidden><p>No encontramos ese platillo en la carta.</p><button class="boton linea" type="button" data-limpiar>Ver toda la carta</button></div>
+    <p class="nota">{total} platillos y bebidas. Precios en pesos mexicanos según el menú oficial del restaurante; en Uber Eats y DiDi Food pueden ser distintos. Si tienes una alergia, avísanos antes de ordenar.</p>
+  </div>
+</section>
+
+<style>
+  .carta { --foco: var(--rojo-hondo); overflow-x: clip; position: relative; z-index: 2; background: var(--trigo); color: var(--tinta); padding-bottom: clamp(3rem, 7vw, 6rem); }
+  .rotulo { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: clamp(1rem, 3vw, 2.6rem); padding-top: clamp(2.2rem, 5vw, 4.2rem); }
+  .rotulo span { height: clamp(1.5rem, 4.6vw, 4.2rem); transform: scaleX(var(--abre, 1)); }
+  .verde { background: var(--verde-logo); transform-origin: 100% 50%; } .rojo { background: var(--rojo-logo); transform-origin: 0 50%; }
+  h2 { font-size: clamp(3.6rem, 12vw, 11rem); line-height: 0.85; padding-bottom: 0.08em; }
+
+  .mando { position: sticky; top: var(--nav); z-index: 5; background: var(--trigo); margin-top: clamp(1.2rem, 2.5vw, 2rem); box-shadow: 0 1px 0 rgb(48 30 6 / 0.18); }
+  .fichas { position: relative; display: flex; gap: clamp(1.3rem, 2.1vw, 2.2rem); overflow-x: auto; scrollbar-width: none; padding-inline: max(var(--margen), calc((100vw - var(--ancho)) / 2)); overscroll-behavior-x: contain; }
+  .fichas::-webkit-scrollbar { display: none; }
+  .fichas a { flex: none; padding: 1.05rem 0; font-weight: 600; font-size: 0.99rem; color: var(--tinta-suave); text-decoration: none; transition: color 0.2s ease; white-space: nowrap; }
+  .fichas a[data-activo] { color: var(--tinta); }
+  @media (hover: hover) { .fichas a:hover { color: var(--rojo-hondo); } }
+  .marcador { position: absolute; left: 0; bottom: 0; width: 100px; height: 5px; transform-origin: 0 50%; background: linear-gradient(90deg, var(--verde-logo) 50%, var(--rojo-logo) 50%); transition: transform 0.4s var(--ease-in-out); transform: scaleX(0); }
+
+  .buscar { display: flex; flex-wrap: wrap; gap: 0.9rem 1.6rem; align-items: center; justify-content: space-between; padding-top: 1.6rem; }
+  .campo { position: relative; flex: 1 1 18rem; max-width: 30rem; }
+  .campo :global(svg) { position: absolute; left: 0.1rem; top: 50%; translate: 0 -50%; width: 1.35rem; height: 1.35rem; color: var(--tinta-suave); }
+  input { width: 100%; min-height: 3rem; padding: 0.5rem 0.4rem 0.5rem 2.1rem; font-size: 1.05rem; background: transparent; border: 0; border-bottom: 2px solid var(--tinta); border-radius: 0; color: var(--tinta); }
+  input::placeholder { color: var(--tinta-suave); opacity: 1; }
+  .antojos { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .antojos button { min-height: 2.75rem; padding: 0.4rem 1rem; font-weight: 600; font-size: 0.95rem; border-radius: 3px; box-shadow: inset 0 0 0 1.5px rgb(48 30 6 / 0.45); transition: background-color 0.2s ease, color 0.2s ease, transform 0.16s var(--ease-out); }
+  .antojos button:active { transform: scale(0.97); }
+  .antojos button[aria-pressed="true"] { background: var(--tinta); color: var(--trigo-claro); box-shadow: none; }
+  @media (hover: hover) { .antojos button[aria-pressed="false"]:hover { background: var(--trigo-hondo); } }
+  @media (max-width: 760px) { .buscar { padding-top: 1rem; gap: 0.8rem; } .antojos { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--margen) * -1); padding: 3px var(--margen); } .antojos button { flex: none; } }
+  .resultado { min-height: 0; } .resultado:not(:empty) { padding-top: 1.4rem; font-weight: 600; }
+
+  .panel { padding-top: clamp(2rem, 4vw, 3.4rem); scroll-margin-top: calc(var(--nav) + 3.4rem); }
+  :global(.js) .carta:not([data-filtrando]) .panel:not([data-activo]) { display: none; }
+  .carta[data-filtrando] .siguiente, .carta[data-filtrando] .extras, .carta[data-filtrando] .panel header p { display: none; }
+  .panel header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; margin-bottom: clamp(1.4rem, 3vw, 2.6rem); }
+  h3 { font-size: clamp(2.3rem, 6vw, 5rem); } .panel header p { max-width: 24rem; font-weight: 500; color: var(--tinta-suave); }
+  .carta[data-filtrando] h3 { font-size: clamp(1.7rem, 3.4vw, 2.6rem); }
+
+  .fotos { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(2rem, 4.4vw, 4.2rem) clamp(1.2rem, 2.8vw, 2.8rem); }
+  .fotos :global(.tarjeta) { grid-column: span var(--s); --alto: min(var(--alto-d), 40vw); }
+  .carta[data-filtrando] .fotos :global(.tarjeta) { grid-column: span 4; --alto: min(17rem, 26vw); flex-direction: column; align-items: stretch; }
+  .carta[data-filtrando] .fotos :global(.imagen) { flex: none; }
+  @media (max-width: 760px) {
+    .fotos, .carta[data-filtrando] .fotos { grid-template-columns: 1fr 1fr; gap: 2.1rem 1.1rem; }
+    .fotos :global(.tarjeta) { grid-column: span var(--sm); --alto: var(--alto-m); }
+    .carta[data-filtrando] .fotos :global(.tarjeta) { grid-column: span 1; --alto: 42vw; }
+  }
+
+  .lista { columns: 2; column-gap: clamp(2.4rem, 6vw, 6rem); margin-top: clamp(2.6rem, 5vw, 4.4rem); border-top: 2px solid var(--tinta); }
+  .panel header + .lista { margin-top: 0; }
+  .lista.corta { columns: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); column-gap: clamp(2.4rem, 6vw, 6rem); }
+  .lista li { position: relative; break-inside: avoid; display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1.4rem; align-items: baseline; padding: 1.05rem 0; border-bottom: 1px solid rgb(48 30 6 / 0.2); }
+  .lista h4 { font-size: 1.42rem; } .lista h4 button { font-family: inherit; text-align: left; letter-spacing: inherit; line-height: 1.1; }
+  .lista h4 button::after { content: ""; position: absolute; inset: 0 -0.8rem; border-radius: 3px; }
+  .lista h4 button:focus-visible { outline: none; } .lista h4 button:focus-visible::after { outline: 3px solid var(--rojo-hondo); }
+  .lista p { grid-column: 1; color: var(--tinta-suave); font-size: 0.97rem; line-height: 1.42; }
+  .lista :global(.precios) { grid-column: 2; grid-row: 1 / span 2; flex-direction: column; align-items: flex-end; }
+  @media (hover: hover) { .lista li:hover h4 { color: var(--rojo-hondo); } }
+  @media (max-width: 860px) { .lista { columns: 1; } }
+
+  .extras { margin-top: 2rem; max-width: 34rem; } summary { cursor: pointer; font-weight: 650; padding: 0.8rem 0; width: fit-content; }
+  .extras li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-top: 1px solid rgb(48 30 6 / 0.2); } .extras b { color: var(--rojo-hondo); font-variant-numeric: tabular-nums; }
+  .siguiente { display: block; width: fit-content; margin-top: clamp(2.2rem, 5vw, 4rem); font-family: var(--titulo); font-size: clamp(1.6rem, 3.4vw, 2.7rem); line-height: 1.1; text-decoration-thickness: 2px; text-decoration-color: var(--rojo); }
+  .siguiente span { color: var(--tinta-suave); }
+  @media (hover: hover) { .siguiente:hover { color: var(--rojo-hondo); } }
+  :global(html:not(.js)) .siguiente, :global(html:not(.js)) .buscar { display: none; }
+  .vacio { padding-block: 3rem; } .vacio p { font-family: var(--titulo); font-size: clamp(1.6rem, 4vw, 2.6rem); line-height: 1.1; margin-bottom: 1.4rem; }
+  .nota { margin-top: clamp(2.4rem, 5vw, 4rem); max-width: 46rem; font-size: 0.93rem; color: var(--tinta-suave); }
+</style>

@@ -1,0 +1,42 @@
+---
+import Foto from './Foto.astro';
+import Icono from './Icono.astro';
+import { negocio as n, whatsapp } from '../lib/negocio';
+const mapa = `https://www.google.com/maps?q=Il+Forno+Pizzer%C3%ADa+Tepic&ll=${n.mapa.lat},${n.mapa.lng}&z=17&hl=es&output=embed`;
+---
+<section id="ubicacion" class="ubicacion" aria-labelledby="titulo-ubicacion">
+  <div class="contenido rejilla">
+    <figure><Foto id="local" sizes="(max-width: 860px) 92vw, 36vw" anchos={[420, 760, 1180]} /></figure>
+    <div class="datos">
+      <h2 id="titulo-ubicacion">Te esperamos en Tepic</h2>
+      <address><span>{n.direccion.calle},</span> <span>{n.direccion.colonia}</span><br />{n.direccion.cp} {n.direccion.ciudad}, {n.direccion.estado}</address>
+      <p class="hora">{n.horario.texto}. <b data-estado></b></p>
+      <div class="acciones">
+        <a class="boton" href={n.enlaces.comoLlegar} target="_blank" rel="noopener"><Icono nombre="mapa" />Cómo llegar</a>
+        <a class="boton linea" href={n.enlaces.waze} target="_blank" rel="noopener">Abrir en Waze</a>
+      </div>
+      <ul>
+        <li><a href={whatsapp('Hola, Il Forno. Tengo una pregunta.')} target="_blank" rel="noopener"><span>WhatsApp</span><b>{n.whatsapp.texto}</b></a></li>
+        <li><a href={`tel:${n.telefono.marcar}`}><span>Teléfono</span><b>{n.telefono.texto}</b></a></li>
+        <li><a href={`mailto:${n.correo}`}><span>Correo</span><b>{n.correo}</b></a></li>
+        <li><a href={n.enlaces.instagram} target="_blank" rel="noopener"><span>Instagram</span><b>@ilfornopizzeriatepic</b></a></li>
+        <li><a href={n.enlaces.facebook} target="_blank" rel="noopener"><span>Facebook</span><b>ilFornopizzeriaTepic</b></a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="mapa">
+    <iframe title="Mapa de Il Forno Pizzería en Tepic" data-src={mapa} referrerpolicy="no-referrer-when-downgrade" allowfullscreen data-mapa></iframe>
+    <noscript><a href={n.enlaces.comoLlegar}>Ver la ubicación en Google Maps</a></noscript>
+  </div>
+</section>
+<style>
+  .ubicacion { position: relative; z-index: 2; background: var(--vino); color: var(--sobre-noche); }
+  .rejilla { display: grid; grid-template-columns: 1fr 1.35fr; gap: clamp(2.2rem, 6vw, 6rem); align-items: center; padding-block: clamp(4rem, 9vw, 8rem); }
+  figure { overflow: clip; border-radius: 3px; } figure :global(img) { width: 100%; aspect-ratio: 9 / 10.5; object-fit: cover; }
+  h2 { font-size: clamp(2.7rem, 6.4vw, 6rem); color: #fff; } address { font-style: normal; margin-top: 1.5rem; font-size: clamp(1.15rem, 1.7vw, 1.4rem); line-height: 1.4; font-weight: 600; } address span { white-space: nowrap; } .hora { margin-top: 0.7rem; } .hora b { white-space: nowrap; }
+  .acciones { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.9rem; }
+  ul { margin-top: 2.4rem; border-top: 1px solid rgb(242 224 197 / 0.3); } li a { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.4rem; padding: 0.85rem 0; border-bottom: 1px solid rgb(242 224 197 / 0.3); text-decoration: none; } li b { font-weight: 650; font-size: clamp(0.88rem, 4.3vw, 1.0625rem); overflow-wrap: anywhere; } li span { color: #e3c6a8; }
+  @media (hover: hover) { li a:hover b { text-decoration: underline; } }
+  .mapa { position: relative; height: clamp(20rem, 52vh, 32rem); background: var(--trigo-hondo); color: var(--tinta); } iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  @media (max-width: 860px) { .rejilla { grid-template-columns: 1fr; } figure :global(img) { aspect-ratio: 1 / 1; } .acciones .boton { flex: 1 1 11rem; } }
+</style>
